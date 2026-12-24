@@ -17,7 +17,10 @@ interface LocalDatabase {
   authorities: AuthorityEntry[];
 }
 
-const DATA_DIR = process.env.RAILWAY_VOLUME_MOUNT_PATH || os.tmpdir();
+const DATA_DIR =
+  process.env.CIVICCARE_DATA_DIR ||
+  process.env.RAILWAY_VOLUME_MOUNT_PATH ||
+  os.tmpdir();
 const DATA_FILE = path.join(DATA_DIR, 'civiccare-db.json');
 
 let memoryCache: LocalDatabase | null = null;

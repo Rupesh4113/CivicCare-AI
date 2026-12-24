@@ -1,0 +1,13 @@
+.git
+.next
+.data
+node_modules
+services
+presentation
+docs
+tests
+database
+*.pptx
+*.py
+.env.local
+npm-debug.log*

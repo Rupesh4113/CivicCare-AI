@@ -55,6 +55,23 @@ npm run build
 
 ---
 
+## Fly.io / Docker Deployment (Persistent Micro-VM + Volume)
+
+1. Install the Fly CLI (`flyctl`) and authenticate (`fly auth login`).
+2. Launch and create the persistent volume (stores local JSON data at `/data` without requiring Supabase):
+   ```bash
+   fly launch --no-deploy
+   fly volumes create civiccare_data --size 1 --region fra
+   fly deploy
+   ```
+3. Or run locally with Docker:
+   ```bash
+   docker build -t civiccare-ai .
+   docker run -p 3000:3000 -v civiccare_data:/data civiccare-ai
+   ```
+
+---
+
 ## Railway Deployment (Recommended for Full-Stack + Persistent Storage)
 
 1. Push this repository to GitHub.
