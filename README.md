@@ -55,6 +55,15 @@ npm run build
 
 ---
 
+## Netlify Deployment (`@netlify/plugin-nextjs`)
+
+1. Push this repository to GitHub.
+2. In **Netlify**, click **Add new site → Import an existing project** and select your GitHub repository.
+3. Netlify automatically detects [netlify.toml](netlify.toml) (`command = "npm run build"`, `publish = ".next"`, `@netlify/plugin-nextjs`).
+4. Add environment variables from [.env.example](.env.example) in **Site configuration → Environment variables** (optional—Demo Fallback mode works out-of-the-box) and click **Deploy site**.
+
+---
+
 ## Fly.io / Docker Deployment (Persistent Micro-VM + Volume)
 
 1. Install the Fly CLI (`flyctl`) and authenticate (`fly auth login`).
