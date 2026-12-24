@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicCare AI — 12-Slide Competition Pitch Deck</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, system-ui, sans-serif; background: #0B1F3A; color: #0F172A; }
+    .slide {
+      width: 100%; max-width: 1080px; min-height: 600px; margin: 32px auto;
+      background: #F8FAFC; border-radius: 18px; padding: 52px 60px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .slide.dark { background: linear-gradient(135deg, #0B1F3A, #0D4F5C); color: #fff; }
+    .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #0D9488; color: #fff; width: fit-content; }
+    h1 { font-size: 46px; line-height: 1.15; margin-top: 18px; }
+    h2 { font-size: 32px; color: #0B1F3A; margin-bottom: 18px; }
+    .dark h2 { color: #fff; }
+    p, li { font-size: 18px; line-height: 1.6; color: #334155; }
+    .dark p, .dark li { color: #E2E8F0; }
+    ul { margin-left: 24px; margin-top: 12px; }
+    li { margin-bottom: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 16px; }
+    .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 20px; }
+    .footer { font-size: 12px; color: #64748B; display: flex; justify-content: space-between; border-top: 1px solid #E2E8F0; padding-top: 14px; margin-top: 24px; }
+    .dark .footer { color: #94A3B8; border-top-color: rgba(255,255,255,0.15); }
+    @media print { body { background: #fff; } .slide { margin: 0; page-break-after: always; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <section class="slide dark">
+    <div>
+      <span class="badge">Slide 1 · Open-Source Multilingual Civic Intelligence</span>
+      <h1>CivicCare AI</h1>
+      <p style="font-size:26px;margin-top:12px;color:#5EEAD4;">Your City. Your Voice. Your Impact.</p>
+      <p style="margin-top:20px;">An AI agent that transforms ordinary citizens from passive observers into active contributors to smarter, safer and cleaner communities.</p>
+    </div>
+    <div class="footer"><span>Configured for Dubai, UAE</span><span>GPL-3.0 Open Source</span></div>
+  </section>
+
+  <section class="slide">
+    <div>
+      <span class="badge">Slide 2 · The Civic Problem</span>
+      <h2>Citizen Pain Points in Diverse Smart Cities</h2>
+      <ul>
+        <li><strong>Language Barriers:</strong> Multicultural residents speak Arabic, English, Hindi, Urdu, Malayalam, Filipino, and more.</li>
+        <li><strong>Jurisdiction Confusion:</strong> Citizens often don&apos;t know whether to contact Municipality, RTA, DEWA, or Police.</li>
+        <li><strong>Duplicate Clutter &amp; Low Trust:</strong> Multiple reports for the same pothole without community corroboration or transparent triage.</li>
+      </ul>
+    </div>
+    <div class="footer"><span>CivicCare AI</span><span>Slide 2 / 12</span></div>
+  </section>
+
+  <section class="slide">
+    <div>
+      <span class="badge">Slide 3 · The Solution</span>
+      <h2>CivicCare AI: Inclusive Triage &amp; Transparent Routing</h2>
+      <p>CivicCare AI complements existing Dubai digital services by providing a multilingual, voice-enabled AI agent that classifies civic issues, scores priority transparently, detects duplicates, and routes citizens to verified official channels.</p>
+    </div>
+    <div class="footer"><span>CivicCare AI</span><span>Slide 3 / 12</span></div>
+  </section>
+
+  <section class="slide">
+    <div>
+      <span class="badge">Slide 4 · Differentiation</span>
+      <h2>Five Differentiating Capabilities</h2>
+      <div class="grid">
+        <div class="card"><strong>1. 6-Language &amp; RTL Voice AI</strong><p style="font-size:15px;">English, Arabic, Hindi, Urdu, Malayalam, Filipino with RTL &amp; speech input.</p></div>
+        <div class="card"><strong>2. Explainable Computer Vision</strong><p style="font-size:15px;">10 categories, visible evidence, confidence scores, and honest AI limits.</p></div>
+        <div class="card"><strong>3. Configurable 35/25/20/10/10 Scoring</strong><p style="font-size:15px;">Duplicate corroboration &amp; human review gate for critical/uncertain cases.</p></div>
+        <div class="card"><strong>4. Verified Smart Service Routing</strong><p style="font-size:15px;">Dubai Municipality (800900), RTA (8009090), DEWA (991), Dubai Police.</p></div>
+      </div>
+    </div>
+    <div class="footer"><span>CivicCare AI</span><span>Slide 4 / 12</span></div>
+  </section>
+
+  <section class="slide">
+    <div>
+      <span class="badge">Slide 5 · Live Citizen Workflow</span>
+      <h2>Three-Step Reporting Experience</h2>
+      <ul>
+        <li><strong>Step 1:</strong> Upload photo (JPG/PNG/WEBP &le; 8 MB), speak or type in any of 6 languages.</li>
+        <li><strong>Step 2:</strong> Review AI category, severity, confidence, and nearby duplicate reports to corroborate.</li>
+        <li><strong>Step 3:</strong> Pin location on OpenStreetMap, generate unique Report ID, copy summary, and open official channel.</li>
+      </ul>
+    </div>
+    <div class="footer"><span>CivicCare AI</span><span>Slide 5 / 12</span></div>
+  </section>
+
+  <section class="slide">
+    <div>
+      <span class="badge">Slide 6 · AI &amp; Vision Architecture</span>
+      <h2>Modular Multi-Agent Pipeline</h2>
+      <p>Language Detection &rarr; Text Normalization &rarr; Computer Vision &rarr; Classification &rarr; Duplicate Detection &rarr; Priority Scoring &rarr; Service Routing.</p>
+      <p style="margin-top:14px;">Heavy Hugging Face models run in an isolated FastAPI inference service (`services/inference/`), while Next.js provides deterministic fallbacks so the app never crashes.</p>
+    </div>
+    <div class="footer"><span>CivicCare AI</span><span>Slide 6 / 12</span></div>
+  </section>
+
+  <section class="slide">
+    <div>
+      <span class="badge">Slide 7 · Accessibility &amp; Inclusion</span>
+      <h2>Built for Every Resident</h2>
+      <ul>
+        <li>Full Right-to-Left (RTL) layout mirroring for Arabic and Urdu.</li>
+        <li>Unicode typography (`Inter`, `Noto Sans Arabic`, `Devanagari`, `Malayalam`).</li>
+        <li>Large Text &amp; High Contrast accessibility modes in the navigation bar.</li>
+        <li>Anonymous reporting and review flags instead of silent mistranslation.</li>
+      </ul>
+    </div>
+    <div class="footer"><span>CivicCare AI</span><span>Slide 7 / 12</span></div>
+  </section>
+
+  <section class="slide">
+    <div>
+      <span class="badge">Slide 8 · Smart Routing Strategy</span>
+      <h2>Honest, Assisted Official Referral</h2>
+      <ul>
+        <li><strong>Dubai Municipality:</strong> 800900 · dm.gov.ae (Waste, Drainage, Pollution, Trees)</li>
+        <li><strong>Dubai RTA:</strong> 8009090 · rta.ae (Potholes, Traffic Signs, Roadside Infrastructure)</li>
+        <li><strong>DEWA:</strong> 991 · dewa.gov.ae (Water Leakage, Streetlights)</li>
+        <li><strong>Dubai Police:</strong> 999 / 901 (Immediate Public Safety Hazards)</li>
+      </ul>
+    </div>
+    <div class="footer"><span>CivicCare AI</span><span>Slide 8 / 12</span></div>
+  </section>
+
+  <section class="slide">
+    <div>
+      <span class="badge">Slide 9 · Community Impact Dashboard</span>
+      <h2>Measurable, Provenance-Aware Analytics</h2>
+      <ul>
+        <li>Interactive OpenStreetMap + Leaflet civic cluster heatmaps.</li>
+        <li>Strict separation: <strong>Verified Outcomes</strong> vs. <strong>Estimated Benefits</strong> vs. <strong>DEMO DATA</strong>.</li>
+        <li>Average resolution time computed strictly from valid timestamps.</li>
+      </ul>
+    </div>
+    <div class="footer"><span>CivicCare AI</span><span>Slide 9 / 12</span></div>
+  </section>
+
+  <section class="slide">
+    <div>
+      <span class="badge">Slide 10 · Open-Source &amp; Scalability</span>
+      <h2>City-Agnostic Architecture</h2>
+      <p>Licensed under GNU GPL-3.0 with Supabase PostgreSQL (8 tables + Row Level Security) and a configurable Authority Directory—ready to adapt from Dubai to any municipality globally.</p>
+    </div>
+    <div class="footer"><span>CivicCare AI</span><span>Slide 10 / 12</span></div>
+  </section>
+
+  <section class="slide">
+    <div>
+      <span class="badge">Slide 11 · Sustainability &amp; Roadmap</span>
+      <h2>From Competition MVP to City-Wide Impact</h2>
+      <ul>
+        <li><strong>Phase 1 (Now):</strong> 6-language MVP, Dubai directory, explainable AI, Vercel deployment.</li>
+        <li><strong>Phase 2:</strong> Authorized municipal Open311 / government API webhooks.</li>
+        <li><strong>Phase 3:</strong> Community volunteer micro-actions &amp; multi-city open-source deployments.</li>
+      </ul>
+    </div>
+    <div class="footer"><span>CivicCare AI</span><span>Slide 11 / 12</span></div>
+  </section>
+
+  <section class="slide dark">
+    <div>
+      <span class="badge">Slide 12 · Closing</span>
+      <h1>Every Voice Matters.</h1>
+      <p style="margin-top:20px;font-size:22px;color:#5EEAD4;">
+        &ldquo;CivicCare AI doesn&apos;t just help citizens report problems. It helps communities understand, prioritize and measure the changes that make their cities better.&rdquo;
+      </p>
+    </div>
+    <div class="footer"><span>CivicCare AI · GPL-3.0</span><span>Thank You</span></div>
+  </section>
+</body>
+</html>
