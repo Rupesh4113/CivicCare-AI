@@ -1,4 +1,5 @@
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import type {
   AuthorityEntry,
@@ -16,9 +17,7 @@ interface LocalDatabase {
   authorities: AuthorityEntry[];
 }
 
-const DATA_FILE = process.env.VERCEL
-  ? '/tmp/civiccare-db.json'
-  : path.join(process.cwd(), '.data', 'civiccare-db.json');
+const DATA_FILE = path.join(os.tmpdir(), 'civiccare-db.json');
 
 let memoryCache: LocalDatabase | null = null;
 

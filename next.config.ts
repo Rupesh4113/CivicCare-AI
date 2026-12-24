@@ -1,9 +1,22 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  outputFileTracingExcludes: {
+    "*": [
+      "services/**/*",
+      "presentation/**/*",
+      "docs/**/*",
+      "tests/**/*",
+      "database/**/*",
+      "node_modules/@swc/**/*",
+      "node_modules/esbuild/**/*",
+      "node_modules/typescript/**/*",
+      "node_modules/vitest/**/*",
+      "node_modules/vite/**/*",
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {
