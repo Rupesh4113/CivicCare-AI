@@ -55,6 +55,15 @@ npm run build
 
 ---
 
+## Railway Deployment (Recommended for Full-Stack + Persistent Storage)
+
+1. Push this repository to GitHub.
+2. Create a new project in **Railway** → **Deploy from GitHub repo** (uses [railway.toml](railway.toml) automatically).
+3. *(Optional)* Attach a Railway Volume (e.g. `/data`) to persist demo/fallback JSON reports across restarts without Supabase, or configure `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY`.
+4. *(Optional)* Add a second Railway service pointing to `services/inference` (uses [services/inference/railway.toml](services/inference/railway.toml)) and set `AI_INFERENCE_URL` on the Next.js service.
+
+---
+
 ## Vercel Deployment
 
 1. Push this repository to GitHub.
