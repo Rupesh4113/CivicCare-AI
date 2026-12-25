@@ -11,7 +11,8 @@ const nextConfig: NextConfig = {
       "docs/**/*",
       "tests/**/*",
       "database/**/*",
-      "node_modules/@swc/**/*",
+      // Keep @swc/helpers in the trace: the Next.js server requires it at startup.
+      "node_modules/@swc/core*/**/*",
       "node_modules/esbuild/**/*",
       "node_modules/typescript/**/*",
       "node_modules/vitest/**/*",

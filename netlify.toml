@@ -5,17 +5,6 @@
 [[plugins]]
   package = "@netlify/plugin-nextjs"
 
-[functions]
-  node_bundler = "esbuild"
-  excluded_files = [
-    "services/**",
-    "presentation/**",
-    "docs/**",
-    "tests/**",
-    "database/**",
-    ".data/**"
-  ]
-
 [[headers]]
   for = "/*"
   [headers.values]
