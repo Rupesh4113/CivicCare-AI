@@ -26,7 +26,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const saved = window.localStorage.getItem('civiccare_lang') as SupportedLanguage | null;
     if (saved && LANGUAGES.some((l) => l.code === saved)) {
-      setLanguageState(saved);
+      queueMicrotask(() => setLanguageState(saved));
     }
   }, []);
 

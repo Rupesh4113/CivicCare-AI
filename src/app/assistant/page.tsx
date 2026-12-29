@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { Bot, ExternalLink, ImagePlus, Loader2, Send, User } from 'lucide-react';
 import { useApp } from '@/components/AppProvider';
@@ -27,22 +27,16 @@ const GREETINGS: Record<SupportedLanguage, string> = {
 
 export default function AssistantPage() {
   const { language, t } = useApp();
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    { id: 'init', role: 'assistant', text: GREETINGS[language] },
-  ]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [area, setArea] = useState(DUBAI_AREAS[0].name);
   const [imageBase64, setImageBase64] = useState<string | undefined>();
   const [sending, setSending] = useState(false);
 
-  useEffect(() => {
-    setMessages((prev) => {
-      if (prev.length === 1 && prev[0].id === 'init') {
-        return [{ id: 'init', role: 'assistant', text: GREETINGS[language] }];
-      }
-      return prev;
-    });
-  }, [language]);
+  const displayMessages: ChatMessage[] = [
+    { id: 'init', role: 'assistant', text: GREETINGS[language] },
+    ...messages,
+  ];
 
   const handleImage = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -121,7 +115,7 @@ export default function AssistantPage() {
 
       <div className="civic-card flex h-[540px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div className="flex-1 space-y-4 overflow-y-auto p-5">
-          {messages.map((m) => (
+          {displayMessages.map((m) => (
             <div
               key={m.id}
               className={`flex gap-3 ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}

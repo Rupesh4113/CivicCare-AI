@@ -20,11 +20,12 @@ export default function MyReportsPage() {
   const [showVectors, setShowVectors] = useState(false);
 
   useEffect(() => {
-    // Load local vector store immediately so user-submitted reports appear instantly
-    const localInitial = listVectorRecords();
-    if (localInitial.length > 0) {
-      setRecords(localInitial);
-    }
+    Promise.resolve().then(() => {
+      const localInitial = listVectorRecords();
+      if (localInitial.length > 0) {
+        setRecords(localInitial);
+      }
+    });
 
     fetch('/api/reports')
       .then((r) => r.json())
