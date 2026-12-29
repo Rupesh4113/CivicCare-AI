@@ -9,7 +9,7 @@ export const VERIFIED_DUBAI_AUTHORITIES: AuthorityEntry[] = [
     contactNumber: '800900',
     officialUrl: 'https://www.dm.gov.ae/contact/dubai-municipality-head-office/',
     referralInstructions:
-      'Copy the CivicCare AI summary and submit via the Dubai Municipality 800900 contact centre, DM portal, or official Dubai Municipality mobile app.',
+      'Copy the CivicCare AI summary and submit via the Dubai Municipality 800900 contact centre (24/7), the official Dubai Municipality / DubaiNow app, or dm.gov.ae. Note: dm.gov.ae uses Cloudflare protection and may block VPNs or some non-UAE IPs—if blocked, call 800900 directly.',
     verifiedAt: '2026-12-01',
     isActive: true,
   },

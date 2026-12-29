@@ -690,12 +690,23 @@ export default function ReportPage() {
                   href={routing.primaryAuthority.officialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  referrerPolicy="no-referrer"
                   className="inline-flex items-center gap-1.5 rounded-xl border border-teal-600 bg-white px-4 py-2 text-xs font-semibold text-teal-800 hover:bg-teal-50"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   {t.reportFlow.openOfficialChannel}
                 </a>
+                <a
+                  href={`tel:${routing.primaryAuthority.contactNumber.split('/')[0].trim()}`}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                >
+                  Call {routing.primaryAuthority.contactNumber}
+                </a>
               </div>
+              <p className="mt-3 text-[11px] text-slate-500">
+                If the external portal shows a Cloudflare/firewall block (common with VPNs or outside the UAE), disable your VPN, use the official mobile app, or call{' '}
+                <strong>{routing.primaryAuthority.contactNumber}</strong> directly with your copied summary.
+              </p>
             </div>
           )}
 

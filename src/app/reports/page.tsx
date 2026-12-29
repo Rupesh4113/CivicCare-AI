@@ -118,10 +118,17 @@ export default function MyReportsPage() {
                       href={r.recommendedAuthority.officialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      referrerPolicy="no-referrer"
                       className="inline-flex items-center gap-1 rounded-lg bg-teal-600 px-2.5 py-1 font-medium text-white hover:bg-teal-500"
                     >
                       <ExternalLink className="h-3 w-3" />
                       Channel
+                    </a>
+                    <a
+                      href={`tel:${r.recommendedAuthority.contactNumber.split('/')[0].trim()}`}
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1 font-medium text-slate-700 hover:bg-slate-50"
+                    >
+                      Call {r.recommendedAuthority.contactNumber}
                     </a>
                   </div>
                 </div>
