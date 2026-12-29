@@ -6,6 +6,7 @@ import { analyzeCivicImage, validateImageUpload } from '@/lib/ai/vision';
 import { CIVIC_CATEGORIES, LANGUAGES, MAX_IMAGE_SIZE_BYTES } from '@/lib/constants';
 import { recommendAuthority } from '@/lib/db/authorities';
 import { createDemoSeedReports } from '@/lib/db/demo-seed';
+import { cosineSimilarity, embedText, VECTOR_DIMENSIONS } from '@/lib/ai/vector-store';
 import { TRANSLATIONS } from '@/lib/i18n/translations';
 
 describe('Multilingual i18n & Language Detection', () => {
@@ -108,5 +109,16 @@ describe('Smart Service Routing & Demo Dataset', () => {
     for (const l of LANGUAGES) {
       expect(langs.has(l.code)).toBe(true);
     }
+  });
+});
+
+describe('Vector Database Embeddings & Cosine Similarity', () => {
+  it('generates 128-D L2-normalized vectors and ranks semantic matches higher', () => {
+    const queryVec = embedText('broken water pipe leak');
+    const waterVec = embedText('Water leakage from supply pipe near Business Bay');
+    const treeVec = embedText('Fallen palm tree branch in Mirdif park');
+
+    expect(queryVec.length).toBe(VECTOR_DIMENSIONS);
+    expect(cosineSimilarity(queryVec, waterVec)).toBeGreaterThan(cosineSimilarity(queryVec, treeVec));
   });
 });

@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '@/components/AppProvider';
 import { DubaiMap } from '@/components/DubaiMap';
+import { upsertReportVector } from '@/lib/db/client-vector-store';
 import {
   ALLOWED_IMAGE_TYPES,
   CIVIC_CATEGORIES,
@@ -243,6 +244,9 @@ export default function ReportPage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Submission failed');
+      if (data.report) {
+        upsertReportVector(data.report);
+      }
       setCreatedReport(data.report);
       if (data.routing) setRouting(data.routing);
       setStep(4);
